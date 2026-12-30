@@ -1,0 +1,2 @@
+package com.gtnewhorizons.angelica.client.gui;
+public class FontConfigScreen { private net.minecraft.client.gui.GuiTextField searchBox = new net.minecraft.client.gui.GuiTextField(); private net.minecraft.client.gui.GuiTextField testArea = new net.minecraft.client.gui.GuiTextField(); public net.minecraft.client.gui.GuiTextField testSearchBox() { return searchBox; } }

@@ -1,0 +1,2 @@
+package serverutils.lib.gui.misc;
+public class GuiButtonListBase { private serverutils.lib.gui.TextBox searchBox = new serverutils.lib.gui.TextBox(); public serverutils.lib.gui.TextBox testSearchBox() { return searchBox; } }

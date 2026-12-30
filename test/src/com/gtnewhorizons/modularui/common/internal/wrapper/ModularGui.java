@@ -1,0 +1,2 @@
+package com.gtnewhorizons.modularui.common.internal.wrapper;
+public class ModularGui { private final com.gtnewhorizons.modularui.api.screen.ModularUIContext context = new com.gtnewhorizons.modularui.api.screen.ModularUIContext(); public com.gtnewhorizons.modularui.api.screen.ModularUIContext testContext() { return context; } }

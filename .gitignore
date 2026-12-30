@@ -1,0 +1,13 @@
+# Build output
+/build/
+/dist/
+
+# Local submission worksheet (not part of the public repository)
+/mcmod-submission.md
+
+# Editor / OS junk
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

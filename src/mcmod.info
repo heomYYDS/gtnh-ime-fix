@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "gtnhimefix",
+    "name": "GTNH IME Fix",
+    "description": "客户端输入法自动切换：非文本输入状态时关闭/分离 Windows 输入法，只在真正聚焦文本框时启用；支持 F11 全屏下正常显示输入法候选窗。无 Mixin / 核心修改，兼容 GTNH 1.7.10 环境。",
+    "version": "1.1.0",
+    "mcversion": "1.7.10",
+    "authorList": ["DSH"],
+    "credits": "Inspired by IMBlocker and InputMethodBlocker",
+    "useDependencyInformation": true
+  }
+]
