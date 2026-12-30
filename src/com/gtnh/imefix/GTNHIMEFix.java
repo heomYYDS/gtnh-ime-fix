@@ -25,7 +25,7 @@ public class GTNHIMEFix {
 
     public static final String MODID = "gtnhimefix";
     public static final String NAME = "GTNH IME Fix";
-    public static final String VERSION = "1.1.0";
+    public static final String VERSION = "1.1.1";
 
     public static final Logger LOG = LogManager.getLogger(MODID);
 

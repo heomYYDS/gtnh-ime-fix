@@ -1,11 +1,13 @@
-# GTNH IME Fix（gtnhimefix 1.1.0）
+# GTNH IME Fix（gtnhimefix 1.1.1）
 
 面向 **Minecraft 1.7.10 / GT New Horizons（Forge 10.13.4.1614）** 的客户端输入法修复模组。
+
+作者：heom_yyds · 许可证：MIT
 
 ## 下载
 
 - 最新版本：[GitHub Releases](https://github.com/heomYYDS/gtnh-ime-fix/releases/latest)
-- v1.1.0 下载：[gtnh-ime-fix-1.1.0.jar](https://github.com/heomYYDS/gtnh-ime-fix/releases/download/v1.1.0/gtnh-ime-fix-1.1.0.jar)（SHA256 `0F14DBF6E2FBFEC6069631B61A1BB84020E5662369D57C00154B3B27692487CC`）
+- v1.1.1 下载：[gtnh-ime-fix-1.1.1.jar](https://github.com/heomYYDS/gtnh-ime-fix/releases/download/v1.1.1/gtnh-ime-fix-1.1.1.jar)（SHA256 `F3EC0CA894C4AA4346F52BB7C9CB08EC66EA9B3B78F9BE41BCD73BB90BE03E80`）
 - 源码仓库：[heomYYDS/gtnh-ime-fix](https://github.com/heomYYDS/gtnh-ime-fix)
 
 ## 功能
@@ -44,7 +46,7 @@
 
 ## 安装
 
-把 `gtnh-ime-fix-1.1.0.jar` 放进整合包的 `mods` 目录后重启游戏即可。客户端启动完成后，日志里会出现：
+把 `gtnh-ime-fix-1.1.1.jar` 放进整合包的 `mods` 目录后重启游戏即可。客户端启动完成后，日志里会出现：
 
 ```
 [gtnhimefix] Windows IME bridge loaded
@@ -53,7 +55,7 @@
 
 ## 卸载
 
-从 `mods` 目录删除 `gtnh-ime-fix-1.1.0.jar` 即可，无配置文件、无注册表写入。
+从 `mods` 目录删除 `gtnh-ime-fix-1.1.1.jar` 即可，无配置文件、无注册表写入。
 
 ## 构建
 
@@ -70,11 +72,13 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 - 单元测试（`test/src`，独立桩类）：**22/22 通过**，覆盖原版 GuiTextField（生产名 `func_146206_l`）、GuiChat、NEI 静态搜索/数量框、NEI GuiRecipe、AE2 终端搜索框、AE2 GuiCraftAmount 排除、ModularUI 1 焦点路径、Angelica 字体测试框、ServerUtilities TextBox、lwjgl3ify 状态同步/复位、JNA Win32 IME 桥接加载与调用。
 - 实机启动：HMCL 3.17.3 启动 GTNH 2.9.0（Java 17.0.19 + lwjgl3ify 3.0.42）。FML 成功识别并启用本模组；在 `logs/fml-client-latest.log` 中确认：`[gtnhimefix] Windows IME bridge loaded`、`GTNH IME Fix 1.0.0 initialized`，进入主菜单/存档时 IME 正确保持 disabled，在创造模式物品栏搜索框中聚焦时光标输入被识别并切换为 `IME ACTIVE | screen=...GuiContainerCreative | lwjgl3ify=true | detected=true | bridge=true`。
 - v1.1.0（F11 全屏支持）：23/23 单元测试通过（新增 lwjgl3ify borderless 标志测试）；实机启动日志确认 `GTNH IME Fix 1.1.0 initialized (client-side, no Mixin/ASM); borderlessFullscreen=true` 并到达主菜单。F11 实际按键由用户在游戏中验证；`lwjgl3ify.cfg` 的 `borderless=false` 已改为 `true`（旧文件备份为 `config/lwjgl3ify.cfg.bak-gtnhimefix`）。
+- v1.1.1（元数据与许可证更新）：功能与 1.1.0 相同；作者元数据改为 heom_yyds，项目采用 MIT 许可证，jar 内附 `LICENSE-GTNH-IME-FIX.txt`。重新构建后 23/23 单元测试通过。
 - 说明：首次启动时整合包在初始化阶段崩溃过一次，根因是 GTNH 自带的 `chromatictooltips-1.0.36-GTNH.jar` 与 `chromatictooltipscompat-1.0.40-GTNH.jar` 在 PREINIT 抛错（FML 报错时又被 Log4j/RFB 的 `IResourceManagerReloadListener` 类加载问题掩盖）。把这两个装饰性 tooltip 模组移到 `mods-disabled-20261230/` 后，整合包与本模组均正常启动；与本模组无关。
 
 ## 许可/致谢
 
-- 本模组自身代码尚未声明开源许可证。
+- 本模组自身代码采用 [MIT License](LICENSE)。
+- 开发协助：DeepSeek Harness（DSH，AI 编程助手）。
 - 思路参考：[IMBlocker](https://www.mcmod.cn/class/3358.html)、[InputMethodBlocker](https://www.mcmod.cn/class/4006.html) 及 InputMethodBlocker-GTNH。
 - 内置 JNA 5.15.0：dual-licensed LGPL-2.1-or-later / Apache-2.0，原始许可文件见 jar 内 `META-INF/LICENSE`、`META-INF/LGPL2.1`、`META-INF/AL2.0`。
 - 本模组源码为独立实现，未复制上述模组的代码。

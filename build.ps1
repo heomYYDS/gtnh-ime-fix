@@ -27,6 +27,7 @@ if ($LASTEXITCODE -ne 0) { throw "javac failed ($LASTEXITCODE)" }
 # stage our classes + mcmod.info
 Copy-Item -Path (Join-Path $classes '*') -Destination $stage -Recurse -Force -ErrorAction Stop
 Copy-Item -LiteralPath (Join-Path $root 'src\mcmod.info') -Destination (Join-Path $stage 'mcmod.info') -Force
+Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination (Join-Path $stage 'LICENSE-GTNH-IME-FIX.txt') -Force
 
 # extract only JNA classes + licenses + native libraries into the staged jar
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -50,13 +51,13 @@ $manifest = Join-Path $build 'MANIFEST.MF'
 @(
  'Manifest-Version: 1.0',
  'Implementation-Title: GTNH IME Fix',
- 'Implementation-Version: 1.1.0',
- 'Implementation-Vendor: DSH',
+ 'Implementation-Version: 1.1.1',
+ 'Implementation-Vendor: heom_yyds',
  '' ) | Set-Content -LiteralPath $manifest -Encoding ASCII
 
 $outDir = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-$out = Join-Path $outDir 'gtnh-ime-fix-1.1.0.jar'
+$out = Join-Path $outDir 'gtnh-ime-fix-1.1.1.jar'
 if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Force }
 & $jar cfm $out $manifest -C $stage .
 if ($LASTEXITCODE -ne 0) { throw "jar failed ($LASTEXITCODE)" }
